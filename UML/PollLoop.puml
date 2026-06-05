@@ -1,0 +1,22 @@
+@startuml PollLoop
+title PollLoop
+start
+repeat
+  :PollLoop();
+  
+  :CheckIncomingCall();
+  if (Apel?) then (yes)
+    :HandleTrigger(caller, "call");
+  endif
+
+  :CheckSms();
+  if (SMS necitit?) then (yes)
+    :Normalizare sender;
+    :Verificare mesaj așteptat;
+    :HandleTrigger(sender, "sms");
+  endif
+  
+  :Thread.Sleep();
+repeat while (_running == true)
+stop
+@enduml

@@ -1,0 +1,18 @@
+@startuml CheckIncomingCall
+title CheckIncomingCall
+start
+:SendAt("AT+CLCC");
+if (r conține "+CLCC:") then (yes)
+    :Extrage subșir între ghilimele;
+    if (Sunt indecși validi?) then (yes)
+        :Log("Apel primit");
+        :SendAt("ATH");
+        :HandleTrigger(caller, "call");
+    else (no)
+        :Return;
+    endif
+else (no)
+    :Return;
+endif
+stop
+@enduml

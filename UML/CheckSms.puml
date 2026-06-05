@@ -1,0 +1,23 @@
+@startuml CheckSms
+title CheckSms
+start
+:SendAt("AT+CMGL...");
+if (r conține "+CMGL:") then (yes)
+    repeat :Pentru fiecare linie de SMS;
+        :Extrage sender și text;
+        :SendAt("AT+CMGD=idx");
+        :Normalize(sender);
+        
+        if (User autorizat?) then (yes)
+            if (Text este "start" sau mesaj setat?) then (yes)
+                :HandleTrigger(sender, "sms");
+            else (no)
+                :Log("SMS ignorat");
+            endif
+        else (no)
+            :Log("Număr neautorizat");
+        endif
+    repeat while (Mai sunt linii?)
+endif
+stop
+@enduml

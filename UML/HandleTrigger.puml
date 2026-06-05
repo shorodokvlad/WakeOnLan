@@ -1,0 +1,25 @@
+@startuml HandleTrigger
+title HandleTrigger
+start
+:HandleTrigger(phone, motiv);
+:Normalize(phone);
+:Căutare user în baza de date;
+
+if (User == null?) then (yes)
+    :OnUnknownCaller();
+    stop
+endif
+
+if (Motiv=="call" && IsPhoneCall==false) then (yes)
+    :Log eroare; stop
+endif
+
+if (Motiv=="sms" && IsSms==false) then (yes)
+    :Log eroare; stop
+endif
+
+:Log("Autorizat");
+:WolSender.Send(mac);
+:OnWolSent();
+stop
+@enduml

@@ -1,0 +1,44 @@
+@startuml FluxGeneral
+title Flux General WolEngine
+
+start
+:Start();
+if (Init port & modem?) then (no)
+  stop
+endif
+
+repeat
+  :PollLoop();
+  
+  fork
+    :CheckIncomingCall();
+    if (Apel primit?) then (yes)
+      :HandleTrigger(caller, "call");
+    endif
+  fork again
+    :CheckSms();
+    if (SMS necitit?) then (yes)
+      :HandleTrigger(sender, "sms");
+    endif
+  end fork
+  
+  :Thread.Sleep();
+repeat while (_running == true)
+
+partition "Decizie Securitate (HandleTrigger)" {
+  :Normalizare număr;
+  if (User autorizat?) then (no)
+    :Log eroare;
+    stop
+  endif
+  
+  if (Trigger permis?) then (yes)
+    :WolSender.Send(MacAddress);
+  else (no)
+    :Log("Permisiune refuzată");
+  endif
+}
+
+stop
+@enduml
+
